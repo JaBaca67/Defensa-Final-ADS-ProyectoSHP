@@ -69,7 +69,7 @@ Estados: ⬜ Pendiente · 🟨 En progreso · ✅ Terminado
 
 | Estado | Cuándo | ¿Suma horas? | ¿Editable? |
 |---|---|---|---|
-| **Borrador** | Faltan datos obligatorios (RF-05). | No | Sí |
+| **Borrador** | Faltan datos obligatorios. | No | Sí |
 | **Pendiente** | Datos completos, pero todavía sin evidencia o sin finalizar. | Sí, como **pendientes** | Sí |
 | **Completada** | Tiene al menos 1 evidencia y el estudiante la finalizó. | Sí, como **completadas** | No |
 
@@ -84,24 +84,15 @@ Transiciones válidas: `Borrador → Pendiente → Completada`. No se puede volv
 
 ### RF que se modelan
 
-Los **5 RF principales** son los que llevan diagramas de comunicación, secuencia y actividades. Los **RF de apoyo** no llevan diagrama propio: aparecen dentro de los principales como `«include»`, `«extend»` o reglas.
+Estos son los **5 RF que se usan** en todos los diagramas.
 
-| RF | Nombre | Actor | Tipo | Se relaciona con |
-|---|---|---|---|---|
-| **RF-03** | **Registrar actividad** | Estudiante | Principal | «include» RF-01 · «extend» RF-05 · usa RF-10 (tabla general) · dispara RF-06 |
-| **RF-04** | **Adjuntar evidencias** | Estudiante | Principal | «include» RF-01 · cambia el estado (RF-09) · dispara RF-06 |
-| **RF-07** | **Mostrar panel de progreso** | Estudiante | Principal | «include» RF-01 · «include» RF-06 · usa RF-02 (metas) |
-| **RF-10** | **Publicar actividades en la tabla general** | Coordinador | Principal | «include» RF-01 · alimenta a RF-03 |
-| **RF-12** | **Generar reporte consolidado en PDF** | Estudiante | Principal | «include» RF-01 · «include» RF-06 · «extend» RF-13 |
-| RF-01 | Autenticación institucional | Estudiante, Coordinador | Apoyo | Inicio de sesión con correo `@uamv.edu.ni`. |
-| RF-02 | Configurar metas semestrales | Estudiante | Apoyo | Una meta de horas por categoría y semestre. Sin meta no hay %. |
-| RF-05 | Guardar borrador | Estudiante | Apoyo | Flujo alterno de RF-03. |
-| RF-06 | Calcular progreso | Sistema | Apoyo | Fórmulas de la sección anterior. |
-| RF-09 | Estados de la actividad | Estudiante / Sistema | Apoyo | Tabla de estados de la sección anterior. |
-| RF-13 | Descargar reporte | Estudiante | Apoyo | Flujo opcional de RF-12. |
-
-> **No se modelan:** RF-08 (Consultar historial) y RF-11 (Recordatorios y alertas). Siguen siendo parte del sistema, pero no llevan diagramas.
-> **Eliminado:** RF-14 (Catálogo de actividades) quedó **unido a RF-10**, porque publicar un anuncio de actividad y agregarla al catálogo son lo mismo.
+| RF | Nombre | Actor | Qué hace |
+|---|---|---|---|
+| **RF-03** | **Registrar actividad** | Estudiante | Registra una actividad que hizo, tomándola de la tabla general o escribiéndola él mismo. |
+| **RF-04** | **Adjuntar evidencias** | Estudiante | Sube fotos o PDF de la actividad y la marca como Completada. |
+| **RF-07** | **Mostrar panel de progreso** | Estudiante | Ve sus horas completadas, pendientes y faltantes por categoría, con barra de color. |
+| **RF-10** | **Publicar actividades en la tabla general** | Coordinador | Publica actividades oficiales (anuncios) que los estudiantes pueden tomar. |
+| **RF-12** | **Generar reporte consolidado en PDF** | Estudiante | Genera su expediente en PDF con resumen, actividades y evidencias. |
 
 ---
 
@@ -123,11 +114,11 @@ Los **5 RF principales** son los que llevan diagramas de comunicación, secuenci
    **Actividad propia:** el estudiante escribe el nombre, elige la categoría e ingresa las horas.
 4. El estudiante ingresa la fecha y, si quiere, el horario y la descripción.
 5. El sistema valida los datos obligatorios, las horas y la fecha.
-6. El sistema guarda la actividad como **Pendiente** y recalcula el progreso (RF-06).
+6. El sistema guarda la actividad como **Pendiente** y recalcula el progreso.
 7. El sistema ofrece adjuntar evidencia ahora (RF-04).
 
 **Flujos alternos:**
-- *5a. Faltan datos:* el sistema avisa. El estudiante puede corregir o guardar como **Borrador** (RF-05), que no suma horas.
+- *5a. Faltan datos:* el sistema avisa. El estudiante puede corregir o guardar como **Borrador**, que no suma horas.
 - *5b. Horas o fecha inválidas:* el sistema muestra el motivo y no guarda.
 
 #### RF-04 · Adjuntar evidencias
@@ -146,7 +137,7 @@ Los **5 RF principales** son los que llevan diagramas de comunicación, secuenci
 4. El sistema muestra una vista previa y el estudiante confirma.
 5. El sistema guarda la evidencia y la asocia a la actividad.
 6. El estudiante puede repetir desde el paso 2 (hasta 5 archivos).
-7. El estudiante elige *Finalizar actividad*. El sistema verifica que haya al menos 1 evidencia, cambia el estado a **Completada** y recalcula el progreso (RF-06).
+7. El estudiante elige *Finalizar actividad*. El sistema verifica que haya al menos 1 evidencia, cambia el estado a **Completada** y recalcula el progreso.
 
 **Flujos alternos:**
 - *3a. Formato o tamaño no válido, o ya hay 5 archivos:* el sistema muestra el motivo y no guarda.
@@ -159,9 +150,9 @@ Los **5 RF principales** son los que llevan diagramas de comunicación, secuenci
 **Reglas:** las fórmulas y colores de la sección *Datos base*. Los borradores no se cuentan. Se muestran solo los datos del semestre vigente.
 
 **Flujo principal:**
-1. El estudiante inicia sesión (RF-01).
-2. El sistema obtiene las metas del semestre (RF-02) y las actividades del estudiante.
-3. El sistema calcula el progreso por categoría y el total (RF-06).
+1. El estudiante inicia sesión.
+2. El sistema obtiene las metas del semestre y las actividades del estudiante.
+3. El sistema calcula el progreso por categoría y el total.
 4. El sistema muestra las barras con su color y los accesos a *Registrar actividad* y *Generar reporte*.
 
 **Flujos alternos:**
@@ -178,7 +169,7 @@ Los **5 RF principales** son los que llevan diagramas de comunicación, secuenci
 - Editar o desactivar una actividad **no cambia** los registros que los estudiantes ya hicieron.
 
 **Flujo principal:**
-1. El coordinador inicia sesión (RF-01) y ve la tabla general.
+1. El coordinador inicia sesión y ve la tabla general.
 2. Elige *Publicar actividad*.
 3. Ingresa el título, la descripción, la categoría, las horas equivalentes y, si quiere, la fecha.
 4. El sistema valida los datos.
@@ -202,9 +193,9 @@ Los **5 RF principales** son los que llevan diagramas de comunicación, secuenci
 **Flujo principal:**
 1. El estudiante elige *Generar reporte*.
 2. Selecciona el período (semestre).
-3. El sistema reúne sus datos, calcula el resumen (RF-06) y ordena las actividades por fecha.
+3. El sistema reúne sus datos, calcula el resumen y ordena las actividades por fecha.
 4. El sistema genera el PDF con las evidencias como anexo.
-5. El sistema muestra el reporte y ofrece *Descargar* (RF-13).
+5. El sistema muestra el reporte y ofrece *Descargar*.
 
 **Flujos alternos:**
 - *3a. No hay actividades en el período:* el sistema avisa y no genera el PDF.
