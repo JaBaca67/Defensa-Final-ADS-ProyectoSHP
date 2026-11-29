@@ -158,6 +158,7 @@ Estos son los **5 RF que se usan** en todos los diagramas.
 **Flujos alternos:**
 - *2a. No tiene metas configuradas:* el sistema muestra solo las horas acumuladas, sin % ni color, y sugiere configurar las metas.
 - *2b. No tiene actividades:* las barras se muestran en 0.
+- *4a. El estudiante elige una categoría:* el sistema muestra el detalle de esa categoría (horas completadas, pendientes y faltantes).
 
 #### RF-10 · Publicar actividades en la tabla general
 **Descripción:** el coordinador publica actividades oficiales (anuncios) que cualquier estudiante puede tomar para registrar.
