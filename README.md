@@ -226,7 +226,7 @@ Los objetos de los diagramas de comunicación y secuencia **deben ser instancias
 |---|---|
 | RF-03 | `PanelPrincipal.mostrarTablaGeneral()` · `Estudiante.agregarActividadOficial(oficial)` · `PanelPrincipal.capturarActividad()` · `Estudiante.registrarActividad()` · `Actividad.validarObligatorios()` · `Actividad.registrar()` · `Actividad.guardarBorrador()` |
 | RF-04 | `Evidencia.comprimir()` · `Evidencia.adjuntar()` · `Evidencia.previsualizar()` · `Actividad.cambiarEstado(COMPLETADA)` |
-| RF-07 | `ServicioProgreso.calcularProgreso(estudiante, semestre)` · `MetaSemestral.obtenerMetas(estudiante, semestre)` · `Actividad.obtenerHorasPorCategoria(estudiante, semestre)` · `ServicioProgreso.calcularAvance(metas, horas)` · `PanelPrincipal.mostrarProgreso(avance)` |
+| RF-07 | `ServicioProgreso.calcularProgreso(estudiante, semestre)` · `MetaSemestral.obtenerMetas(estudiante, semestre)` · `Actividad.obtenerHorasPorCategoria(estudiante, semestre)` · `PanelPrincipal.mostrarProgreso(avance)` |
 | RF-10 | `Coordinador.publicarActividadOficial(titulo, descripcion, categoria, horas)` · `ActividadOficial.publicar()` · `ActividadOficial.editar()` · `ActividadOficial.desactivar()` |
 | RF-12 | `Estudiante.generarReporte()` · `Reporte.generar()` · `Reporte.exportarPDF()` · `Reporte.descargar()` |
 
