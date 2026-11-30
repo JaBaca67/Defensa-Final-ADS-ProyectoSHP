@@ -53,7 +53,7 @@ Estados: ⬜ Pendiente · 🟨 En corrección · ✅ Terminado
 | RF-03 | Javier Suazo | 🟨 | 🟨 | 🟨 | ✅ |
 | RF-04 | José Almendarez | 🟨 | ✅ | 🟨 | 🟨 |
 | RF-07 | José Baca | ✅ | ✅ | ✅ | ✅ |
-| RF-10 | Maykel Cruz | 🟨 | ✅ | ✅ | ✅ |
+| RF-10 | Maykel Cruz | ✅ | ✅ | ✅ | ✅ |
 | RF-12 | Humberto Ruiz | 🟨 | 🟨 | 🟨 | ✅ |
 
 🟨 = subido, pero con correcciones pendientes para que coincida con este README.
