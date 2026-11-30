@@ -2,6 +2,12 @@
 
 Proyecto final de **Análisis y Diseño de Sistemas**: 8 diagramas UML del sistema SHP.
 
+## Presentación de la defensa
+
+Guía de la presentación (Canva): <https://canva.link/32fuvqh7rifmamq>
+
+Las imágenes de cada diagrama para las diapositivas están en la carpeta `imagenes-png/` de cada tipo de diagrama.
+
 ## Estructura
 
 ```
@@ -23,13 +29,14 @@ Cada carpeta de diagrama tiene:
 
 - `modelo-ea/` → el archivo .feap de Enterprise Architect, uno por RF (o uno solo en los diagramas globales)
 - `documentacion-pdf/` → el reporte PDF que genera Enterprise Architect (incluye la imagen del diagrama y la descripción de sus elementos)
+- `imagenes-png/` → la imagen del diagrama en PNG, exportada del mismo `.feap` (para la presentación)
 
 ## Los 8 diagramas
 
 | # | Diagrama | Carpeta | Responsable | Estado |
 |---|---|---|---|---|
 | 1 | Casos de uso | [01-casos-de-uso](diagramas/01-casos-de-uso/) | | 🟨 En progreso |
-| 2 | Clases y sus relaciones | [02-clases](diagramas/02-clases/) | | ⬜ Pendiente |
+| 2 | Clases y sus relaciones | [02-clases](diagramas/02-clases/) | | 🟨 En progreso |
 | 3 | Comunicación (Colaboración) | [03-comunicacion](diagramas/03-comunicacion/) | | 🟨 En progreso |
 | 4 | Secuencia | [04-secuencia](diagramas/04-secuencia/) | | 🟨 En progreso |
 | 5 | Actividades | [05-actividades](diagramas/05-actividades/) | | 🟨 En progreso |
@@ -43,7 +50,7 @@ Estados: ⬜ Pendiente · 🟨 En progreso · ✅ Terminado
 
 | RF | Casos de uso | Comunicación | Secuencia | Actividades |
 |---|---|---|---|---|
-| RF-03 | ✅ | ⬜ | ⬜ | ⬜ |
+| RF-03 | ✅ | ✅ | ✅ | ✅ |
 | RF-04 | ✅ | ✅ | ✅ | ✅ |
 | RF-07 | ✅ | ✅ | ✅ | ✅ |
 | RF-10 | ✅ | ✅ | ✅ | ✅ |
@@ -259,9 +266,10 @@ Los objetos de los diagramas de comunicación y secuencia **deben ser instancias
 ## Reglas para subir archivos
 
 1. Antes de subir algo, hacer `git pull` para traer los cambios de los demás.
-2. Cada diagrama va en la carpeta de su tipo: el `.feap` en `modelo-ea/` y su reporte en `documentacion-pdf/`.
-3. Nombres (iguales para el `.feap` y el `.pdf`): Casos de uso → `Caso de uso RF-XX`; Comunicación → `Diagrama de Comunicación RF-XX`; Secuencia → `Diagrama de Secuencia RF-XX`; Actividades → `Diagrama de Actividades RF-XX`; globales → `Diagrama de Clases SHP`, `Diagrama de Paquetes SHP`, `Diagrama de Componentes SHP`, `Diagrama de Despliegue SHP`. Ejemplos con RF-07: `Caso de uso RF-07.feap` y `Caso de uso RF-07.pdf`; `Diagrama de Comunicación RF-07.feap` y `Diagrama de Comunicación RF-07.pdf`; `Diagrama de Secuencia RF-07.feap` y `Diagrama de Secuencia RF-07.pdf`; `Diagrama de Actividades RF-07.feap` y `Diagrama de Actividades RF-07.pdf`.
+2. Cada diagrama va en la carpeta de su tipo: el `.feap` en `modelo-ea/`, su reporte en `documentacion-pdf/` y su imagen en `imagenes-png/`.
+3. Nombres (iguales para el `.feap`, el `.pdf` y el `.png`): Casos de uso → `Caso de uso RF-XX`; Comunicación → `Diagrama de Comunicación RF-XX`; Secuencia → `Diagrama de Secuencia RF-XX`; Actividades → `Diagrama de Actividades RF-XX`; globales → `Diagrama de Clases SHP`, `Diagrama de Paquetes SHP`, `Diagrama de Componentes SHP`, `Diagrama de Despliegue SHP`. Ejemplos con RF-07: `Caso de uso RF-07.feap` y `Caso de uso RF-07.pdf`; `Diagrama de Comunicación RF-07.feap` y `Diagrama de Comunicación RF-07.pdf`; `Diagrama de Secuencia RF-07.feap` y `Diagrama de Secuencia RF-07.pdf`; `Diagrama de Actividades RF-07.feap` y `Diagrama de Actividades RF-07.pdf`.
 4. Un `.feap` por diagrama, guardado en Enterprise Architect 13.5 o superior. No subir `.EAP`, `.ldb` ni copias `_v1`, `_v2`: al corregir, se reemplaza el mismo archivo.
 5. El reporte se genera en Enterprise Architect: clic derecho en el paquete del diagrama → Documentation → Generate Documentation (F8) → formato PDF → Generate. Ese PDF es la documentación; no hace falta Word aparte.
+   La imagen se exporta con el diagrama abierto: clic derecho en el fondo del diagrama → *Save Image to File* → formato PNG. Al corregir un diagrama, se vuelven a generar su PDF y su PNG.
 6. Solo se suben los 5 RF de la tabla de requerimientos (RF-03, RF-04, RF-07, RF-10, RF-12).
 7. Al terminar un diagrama, actualizar la tabla de avance.
