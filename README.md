@@ -4,7 +4,7 @@ Proyecto final de **Análisis y Diseño de Sistemas**: 8 diagramas UML del siste
 
 ## Presentación de la defensa
 
-Guía de la presentación (Canva): <https://canva.link/32fuvqh7rifmamq>
+Guía de la presentación (Canva): <https://canva.link/t8cgaw23u2n7paw>
 
 Las imágenes de cada diagrama para las diapositivas están en la carpeta `imagenes-png/` de cada tipo de diagrama.
 
