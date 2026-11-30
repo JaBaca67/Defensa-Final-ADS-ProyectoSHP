@@ -33,8 +33,8 @@ Cada carpeta de diagrama tiene:
 | 3 | Comunicación (Colaboración) | [03-comunicacion](diagramas/03-comunicacion/) | | 🟨 En progreso |
 | 4 | Secuencia | [04-secuencia](diagramas/04-secuencia/) | | 🟨 En progreso |
 | 5 | Actividades | [05-actividades](diagramas/05-actividades/) | | 🟨 En progreso |
-| 6 | Paquetes | [06-paquetes](diagramas/06-paquetes/) | | ⬜ Pendiente |
-| 7 | Componentes | [07-componentes](diagramas/07-componentes/) | | ⬜ Pendiente |
+| 6 | Paquetes | [06-paquetes](diagramas/06-paquetes/) | | ✅ Terminado |
+| 7 | Componentes | [07-componentes](diagramas/07-componentes/) | | ✅ Terminado |
 | 8 | Despliegue | [08-despliegue](diagramas/08-despliegue/) | | ⬜ Pendiente |
 
 Estados: ⬜ Pendiente · 🟨 En progreso · ✅ Terminado
