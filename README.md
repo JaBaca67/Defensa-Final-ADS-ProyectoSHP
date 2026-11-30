@@ -252,7 +252,11 @@ Los objetos de los diagramas de comunicación y secuencia **deben ser instancias
 - `Coordinador` 1 — 0..* `ActividadOficial` (publica) · `ActividadOficial` 0..* — 1 `Categoria`.
 - `Estudiante` 1 — 0..* `MetaSemestral` (configura) · `MetaSemestral` 0..* — 1 `Categoria` · `MetaSemestral` 0..* — 1 `Semestre`.
 - `Estudiante` 1 — 0..* `Reporte` (genera) · `Reporte` 0..* — 1 `Semestre`.
-- `PanelPrincipal` usa `ServicioProgreso`; `ServicioProgreso` usa `MetaSemestral` y `Actividad` (dependencias).
+- Dependencias («usa»), que permiten los enlaces de los diagramas de comunicación:
+  - `PanelPrincipal` usa `Estudiante`, `Coordinador`, `Actividad`, `Evidencia`, `ActividadOficial`, `Reporte` y `ServicioProgreso`.
+  - `ServicioProgreso` usa `MetaSemestral` y `Actividad`.
+  - `Reporte` usa `ServicioProgreso` (reutiliza el cálculo del progreso).
+- En un diagrama de comunicación, cada línea entre dos objetos debe corresponder a una de estas relaciones.
 
 | RF | Operaciones (mensajes) |
 |---|---|
