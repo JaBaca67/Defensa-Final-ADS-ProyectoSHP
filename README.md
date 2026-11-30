@@ -44,7 +44,7 @@ Estados: ⬜ Pendiente · 🟨 En progreso · ✅ Terminado
 | RF | Casos de uso | Comunicación | Secuencia | Actividades |
 |---|---|---|---|---|
 | RF-03 | ✅ | ⬜ | ⬜ | ⬜ |
-| RF-04 | ✅ | ✅ | ⬜ | ✅ |
+| RF-04 | ✅ | ✅ | ✅ | ✅ |
 | RF-07 | ✅ | ✅ | ✅ | ✅ |
 | RF-10 | ✅ | ✅ | ✅ | ✅ |
 | RF-12 | ✅ | ✅ | ✅ | ✅ |
