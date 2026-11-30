@@ -22,7 +22,7 @@ Defensa-Final-ADS-ProyectoSHP/
 │   ├── 06-paquetes/
 │   ├── 07-componentes/
 │   └── 08-despliegue/
-└── documento-final/           ← documento/presentación de la defensa
+└── documento-final/           ← documento final de la defensa (la presentación está en Canva, ver arriba)
 ```
 
 Cada carpeta de diagrama tiene:
@@ -35,26 +35,28 @@ Cada carpeta de diagrama tiene:
 
 | # | Diagrama | Carpeta | Responsable | Estado |
 |---|---|---|---|---|
-| 1 | Casos de uso | [01-casos-de-uso](diagramas/01-casos-de-uso/) | | 🟨 En progreso |
-| 2 | Clases y sus relaciones | [02-clases](diagramas/02-clases/) | | 🟨 En progreso |
-| 3 | Comunicación (Colaboración) | [03-comunicacion](diagramas/03-comunicacion/) | | 🟨 En progreso |
-| 4 | Secuencia | [04-secuencia](diagramas/04-secuencia/) | | 🟨 En progreso |
-| 5 | Actividades | [05-actividades](diagramas/05-actividades/) | | 🟨 En progreso |
-| 6 | Paquetes | [06-paquetes](diagramas/06-paquetes/) | | ✅ Terminado |
-| 7 | Componentes | [07-componentes](diagramas/07-componentes/) | | ✅ Terminado |
-| 8 | Despliegue | [08-despliegue](diagramas/08-despliegue/) | | ⬜ Pendiente |
+| 1 | Casos de uso | [01-casos-de-uso](diagramas/01-casos-de-uso/) | Cada integrante, su RF | 🟨 En corrección |
+| 2 | Clases y sus relaciones | [02-clases](diagramas/02-clases/) | Javier Suazo | 🟨 En corrección |
+| 3 | Comunicación (Colaboración) | [03-comunicacion](diagramas/03-comunicacion/) | Cada integrante, su RF | 🟨 En corrección |
+| 4 | Secuencia | [04-secuencia](diagramas/04-secuencia/) | Cada integrante, su RF | 🟨 En corrección |
+| 5 | Actividades | [05-actividades](diagramas/05-actividades/) | Cada integrante, su RF | 🟨 En corrección |
+| 6 | Paquetes | [06-paquetes](diagramas/06-paquetes/) | José Baca | ✅ Terminado |
+| 7 | Componentes | [07-componentes](diagramas/07-componentes/) | José Baca | ✅ Terminado |
+| 8 | Despliegue | [08-despliegue](diagramas/08-despliegue/) | Javier Suazo | 🟨 En corrección (nombre del archivo) |
 
-Estados: ⬜ Pendiente · 🟨 En progreso · ✅ Terminado
+Estados: ⬜ Pendiente · 🟨 En corrección · ✅ Terminado
 
 ### Avance por RF (diagramas individuales)
 
-| RF | Casos de uso | Comunicación | Secuencia | Actividades |
-|---|---|---|---|---|
-| RF-03 | ✅ | ✅ | ✅ | ✅ |
-| RF-04 | ✅ | ✅ | ✅ | ✅ |
-| RF-07 | ✅ | ✅ | ✅ | ✅ |
-| RF-10 | ✅ | ✅ | ✅ | ✅ |
-| RF-12 | ✅ | ✅ | ✅ | ✅ |
+| RF | Responsable | Casos de uso | Comunicación | Secuencia | Actividades |
+|---|---|---|---|---|---|
+| RF-03 | Javier Suazo | 🟨 | 🟨 | 🟨 | ✅ |
+| RF-04 | José Almendarez | 🟨 | ✅ | 🟨 | 🟨 |
+| RF-07 | José Baca | ✅ | ✅ | ✅ | ✅ |
+| RF-10 | Maykel Cruz | 🟨 | ✅ | ✅ | ✅ |
+| RF-12 | Humberto Ruiz | 🟨 | 🟨 | 🟨 | ✅ |
+
+🟨 = subido, pero con correcciones pendientes para que coincida con este README.
 
 Clases, paquetes, componentes y despliegue son globales: un solo diagrama para todo el sistema.
 
@@ -77,7 +79,8 @@ Clases, paquetes, componentes y despliegue son globales: un solo diagrama para t
 |---|---|
 | **Estudiante** | Registra actividades, adjunta evidencias, marca sus actividades como completadas, ve su progreso y genera su reporte PDF. |
 | **Coordinador** | Publica, edita y desactiva actividades en la tabla general. Nada más. |
-| **Sistema** (no es actor humano) | Valida datos, calcula el progreso y genera el PDF. |
+
+El **sistema no es un actor**: es lo que se modela. No se dibuja como actor ni como objeto "Sistema"; lo que hace el sistema (validar, calcular el progreso, generar el PDF) lo hacen sus clases (ver *Clases que debe usar cada diagrama*).
 
 ### Datos base
 
@@ -146,7 +149,7 @@ Estos son los **5 RF que se usan** en todos los diagramas.
 - Máximo 5 evidencias por actividad, de hasta 10 MB cada una.
 - Las imágenes se comprimen antes de subirse (RNF-05).
 - Para marcar la actividad como **Completada** se necesita al menos 1 evidencia.
-- Solo se adjunta a actividades en estado Borrador o Pendiente.
+- Solo se adjunta a actividades en estado Borrador o Pendiente, pero solo una actividad **Pendiente** se puede finalizar (un Borrador primero debe completar sus datos).
 
 **Flujo principal:**
 1. El estudiante abre una actividad Pendiente y elige *Adjuntar evidencia*.
@@ -223,30 +226,56 @@ Estos son los **5 RF que se usan** en todos los diagramas.
 
 ### Clases que debe usar cada diagrama
 
-Los objetos de los diagramas de comunicación y secuencia **deben ser instancias de estas clases**, y los mensajes, **operaciones de estas clases**. Así todos los diagramas cuentan la misma historia.
+Los objetos de los diagramas de comunicación y secuencia **deben ser instancias de estas clases**, y los mensajes, **operaciones de estas clases**. Así todos los diagramas cuentan la misma historia. El diagrama de clases dibuja **exactamente** estas clases, con estos nombres, atributos, operaciones y relaciones; no agrega otras (por ejemplo, gestores o servicios extra).
 
-| Clase | Tipo | Responsabilidad |
-|---|---|---|
-| `Usuario` (abstracta) | entity | Datos comunes e inicio de sesión. La heredan `Estudiante` y `Coordinador`. |
-| `Estudiante` | entity | Registra actividades, configura metas y genera reportes. |
-| `Coordinador` | entity | Publica actividades en la tabla general. **No se relaciona con `Actividad`.** |
-| `ActividadOficial` | entity | Actividad publicada en la tabla general (el "anuncio"). |
-| `Actividad` | entity | Registro personal del estudiante, con estado. Puede basarse en una `ActividadOficial`. |
-| `Evidencia` | entity | Foto o PDF de una actividad (composición con `Actividad`). |
-| `Categoria` | entity | Una de las 5 categorías de horas. |
-| `MetaSemestral` | entity | Horas objetivo por categoría y semestre. |
-| `Reporte` | entity | PDF consolidado del estudiante. |
-| `EstadoActividad` | enumeration | BORRADOR, PENDIENTE, COMPLETADA. |
-| `ServicioProgreso` | control | Calcula horas, faltantes y %. |
-| `PanelPrincipal` | boundary | Pantalla principal del usuario. |
+| Clase | Tipo | Responsabilidad | Atributos principales |
+|---|---|---|---|
+| `Usuario` (abstracta) | entity | Datos comunes e inicio de sesión. La heredan `Estudiante` y `Coordinador`. | id, nombre, correoInstitucional, activo |
+| `Estudiante` | entity | Registra actividades, configura metas y genera reportes. | carnet, carrera, tipoBeca |
+| `Coordinador` | entity | Publica actividades en la tabla general. **No se relaciona con `Actividad`.** | (los de `Usuario`) |
+| `ActividadOficial` | entity | Actividad publicada en la tabla general (el "anuncio"). | titulo, descripcion, horasEquivalentes, fechaActividad [0..1], fechaPublicacion, activa |
+| `Actividad` | entity | Registro personal del estudiante, con estado. Puede basarse en una `ActividadOficial`. | nombre, fecha, horas, horario [0..1], descripcion [0..1], estado : EstadoActividad |
+| `Evidencia` | entity | Foto o PDF de una actividad (composición con `Actividad`). | nombreArchivo, tipo (JPG, PNG o PDF), tamanoBytes, fechaRegistro |
+| `Categoria` | entity | Una de las 5 categorías de horas. | nombre |
+| `Semestre` | entity | Período académico al que pertenecen metas, actividades y reportes. | periodo, fechaInicio, fechaFin, vigente |
+| `MetaSemestral` | entity | Horas objetivo por categoría y semestre. | horasObjetivo |
+| `Reporte` | entity | PDF consolidado del estudiante. | fechaGeneracion, archivoPDF |
+| `EstadoActividad` | enumeration | BORRADOR, PENDIENTE, COMPLETADA. | — |
+| `ServicioProgreso` | control | Calcula horas completadas, pendientes, faltantes, % y color. | — |
+| `PanelPrincipal` | boundary | Pantalla principal del usuario (estudiante o coordinador). | — |
+
+**Relaciones (con multiplicidad):**
+- `Estudiante` y `Coordinador` heredan de `Usuario`.
+- `Estudiante` 1 — 0..* `Actividad` (realiza).
+- `Actividad` 1 ◆— 0..5 `Evidencia` (composición: si se borra la actividad, se borran sus evidencias).
+- `Actividad` 0..* — 1 `Categoria` · `Actividad` 0..* — 1 `Semestre` · `Actividad` 0..* — 0..1 `ActividadOficial` (basada en).
+- `Coordinador` 1 — 0..* `ActividadOficial` (publica) · `ActividadOficial` 0..* — 1 `Categoria`.
+- `Estudiante` 1 — 0..* `MetaSemestral` (configura) · `MetaSemestral` 0..* — 1 `Categoria` · `MetaSemestral` 0..* — 1 `Semestre`.
+- `Estudiante` 1 — 0..* `Reporte` (genera) · `Reporte` 0..* — 1 `Semestre`.
+- `PanelPrincipal` usa `ServicioProgreso`; `ServicioProgreso` usa `MetaSemestral` y `Actividad` (dependencias).
 
 | RF | Operaciones (mensajes) |
 |---|---|
-| RF-03 | `PanelPrincipal.mostrarTablaGeneral()` · `Estudiante.agregarActividadOficial(oficial)` · `PanelPrincipal.capturarActividad()` · `Estudiante.registrarActividad()` · `Actividad.validarObligatorios()` · `Actividad.registrar()` · `Actividad.guardarBorrador()` |
-| RF-04 | `Evidencia.comprimir()` · `Evidencia.adjuntar()` · `Evidencia.previsualizar()` · `Actividad.cambiarEstado(COMPLETADA)` |
+| RF-03 | `PanelPrincipal.mostrarTablaGeneral()` · `Estudiante.agregarActividadOficial(oficial)` · `PanelPrincipal.capturarActividad()` · `Estudiante.registrarActividad()` · `Actividad.validarObligatorios()` · `Actividad.registrar()` · `Actividad.guardarBorrador()` · `ServicioProgreso.calcularProgreso(estudiante, semestre)` (recalcular) |
+| RF-04 | `Evidencia.comprimir()` · `Evidencia.previsualizar()` · `Evidencia.adjuntar()` · `Actividad.cambiarEstado(COMPLETADA)` · `ServicioProgreso.calcularProgreso(estudiante, semestre)` (recalcular) |
 | RF-07 | `ServicioProgreso.calcularProgreso(estudiante, semestre)` · `MetaSemestral.obtenerMetas(estudiante, semestre)` · `Actividad.obtenerHorasPorCategoria(estudiante, semestre)` · `PanelPrincipal.mostrarProgreso(avance)` |
 | RF-10 | `Coordinador.publicarActividadOficial(titulo, descripcion, categoria, horas)` · `ActividadOficial.publicar()` · `ActividadOficial.editar()` · `ActividadOficial.desactivar()` |
-| RF-12 | `Estudiante.generarReporte()` · `Reporte.generar()` · `Reporte.exportarPDF()` · `Reporte.descargar()` |
+| RF-12 | `Estudiante.generarReporte(semestre)` · `Reporte.generar()` · `ServicioProgreso.calcularProgreso(estudiante, semestre)` · `Reporte.exportarPDF()` · `Reporte.descargar()` |
+
+Cada operación va en la clase que indica su prefijo; en el diagrama de clases, cada clase lleva todas las operaciones que aparecen aquí con su nombre.
+
+### Cómo se dibuja cada diagrama (para que todos se vean igual)
+
+- **Nombre del diagrama dentro de EA:** `CU-XX`, `DC-XX`, `DS-XX` o `DA-XX` + nombre del RF. Ejemplo: `DC-07 Mostrar panel de progreso`.
+- **Casos de uso:**
+  - Las relaciones «include» y «extend» se trazan con la herramienta **Include** / **Extend** de EA, no con Dependency ni escribiendo el estereotipo a mano.
+  - «include» va del caso base al incluido; «extend» va del caso que extiende **hacia** el caso base y lleva su condición. Ejemplo: `[sin metas]`.
+  - *Iniciar sesión* puede aparecer solo como caso de uso independiente, unido al actor con una asociación simple; no se conecta al caso del RF con Dependency, Realization ni «include».
+- **Comunicación y secuencia del mismo RF:** mismos objetos y mismos mensajes, en el mismo orden.
+  - Los objetos son rectángulos con el nombre de la instancia en minúscula (`panelPrincipal`, `actividad`), sin íconos.
+  - Los mensajes son operaciones de la tabla de arriba, con paréntesis. El actor solo puede enviar acciones de usuario a `panelPrincipal` (por ejemplo, `seleccionarGenerarReporte()`), nunca frases.
+  - En comunicación, los mensajes se numeran 1, 1.1, 1.2…
+  - En secuencia, las respuestas se dibujan con línea punteada (Return).
 
 ### Qué diagrama lleva cada RF
 
@@ -268,6 +297,7 @@ Los objetos de los diagramas de comunicación y secuencia **deben ser instancias
 1. Antes de subir algo, hacer `git pull` para traer los cambios de los demás.
 2. Cada diagrama va en la carpeta de su tipo: el `.feap` en `modelo-ea/`, su reporte en `documentacion-pdf/` y su imagen en `imagenes-png/`.
 3. Nombres (iguales para el `.feap`, el `.pdf` y el `.png`): Casos de uso → `Caso de uso RF-XX`; Comunicación → `Diagrama de Comunicación RF-XX`; Secuencia → `Diagrama de Secuencia RF-XX`; Actividades → `Diagrama de Actividades RF-XX`; globales → `Diagrama de Clases SHP`, `Diagrama de Paquetes SHP`, `Diagrama de Componentes SHP`, `Diagrama de Despliegue SHP`. Ejemplos con RF-07: `Caso de uso RF-07.feap` y `Caso de uso RF-07.pdf`; `Diagrama de Comunicación RF-07.feap` y `Diagrama de Comunicación RF-07.pdf`; `Diagrama de Secuencia RF-07.feap` y `Diagrama de Secuencia RF-07.pdf`; `Diagrama de Actividades RF-07.feap` y `Diagrama de Actividades RF-07.pdf`.
+   El nombre del archivo debe ser exactamente ese (por ejemplo, el despliegue es `Diagrama de Despliegue SHP.feap`, no `SHP_VistaDespliegue.feap`). No se suben `.xmi`.
 4. Un `.feap` por diagrama, guardado en Enterprise Architect 13.5 o superior. No subir `.EAP`, `.ldb` ni copias `_v1`, `_v2`: al corregir, se reemplaza el mismo archivo.
 5. El reporte se genera en Enterprise Architect: clic derecho en el paquete del diagrama → Documentation → Generate Documentation (F8) → formato PDF → Generate. Ese PDF es la documentación; no hace falta Word aparte.
    La imagen se exporta con el diagrama abierto: clic derecho en el fondo del diagrama → *Save Image to File* → formato PNG. Al corregir un diagrama, se vuelven a generar su PDF y su PNG.
